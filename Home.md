@@ -12,3 +12,6 @@ NGINX (Engine X) on Web- ja välityspalvelin (reverse proxy), jolla voidaan suoj
 
 ## Gunicorn
 Gunicorn (Green Unicorn) on **WSGI**-palvelin (Web Server Gateway Interface), jonka tehtävänä on ottaa selaimen tai edustapalvelimen sille lähettämät HTTP- tai HTTPS-sanomat ja muuntaa ne Django-sovelluksen ymmärtämiksi funktioiksi. Django luo tätä tarkoitusta varten tiedoston, joka sisältää tarvittavat funktiot. Palvelinta ei kannata käyttää suoraan tuotantopalvelimena, koska siinä ei ole riittävää suojausta.
+
+## Django
+Django on Python-pohjainen kehitysympäristö Web-sovellusten tekemiseen. Django-sovellusta voi ajaa ilman erillistä web-palvelinta. Sovelluskehitysvaiheessa palvelin käynnistetään komennolla `python manage.py runserver`.
