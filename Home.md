@@ -18,17 +18,3 @@ Django on Python-pohjainen kehitysympäristö Web-sovellusten tekemiseen. Django
 
 ## PostgreSQL
 PostgreSQL on relaatio- ja tapahtumankäsittelytietokantapalvelin, joka tukee useita eri ohjelmointikieliä. Se toimii useiden eri sovellusten tietovarastona ja siihen on saatavilla monia laajennuksia, kuten **PostGIS**, joka on yleisin paikkatietojen käsittelyyn käytetty työkalu.
-
-Pages 8
-Find a page…
-[Home](https://github.com/TiViOpetus/Django-Debian/wiki)
-[1. Debian](https://github.com/TiViOpetus/Django-Debian/wiki/1.-Debian)
-[2. PostgreSQL](https://github.com/TiViOpetus/Django-Debian/wiki/2.-PostgreSQL)
-[3. NGINX](https://github.com/TiViOpetus/Django-Debian/wiki/3.-NGINX)
-[4. Python ympäristö](https://github.com/TiViOpetus/Django-Debian/wiki/4.-Python-ymp%C3%A4rist%C3%B6)
-[5. Django](https://github.com/TiViOpetus/Django-Debian/wiki/5.-Django)
-[6. Gunicorn](https://github.com/TiViOpetus/Django-Debian/wiki/6.-Gunicorn)
-[7. Sovelluksen suojaaminen](https://github.com/TiViOpetus/Django-Debian/wiki/7.-Sovelluksen-suojaaminen)
-Clone this wiki locally
-https://github.com/TiViOpetus/Django-Debian.wiki.git
-Footer
