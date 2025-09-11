@@ -13,8 +13,35 @@ usermod -aG sudo jani
 Käynnistä kone uudelleen ja kirjaudu ensimmäisen käyttäjän tunnuksella.
 
 ## Tarvittavien pakettien asennus
+```
+sudo apt-get install postgres postgres-contrib
+```
+```
+sudo apt-get install nginx
+```
+```
+sudo apt install git
+```
+```
+sudo apt install python3-pip
+```
+```
+apt install python3-venv
+```
 
 ## Tietokannan luonti
+Aseta postgres-käyttäjän salasana
+```
+sudo passwd postgres
+```
+Vaihda käyttäjäksi postgres
+```
+sudo su postgres
+```
+Käynnistä SQL-tulkki
+```
+psql
+```
 
 ## Repositorion kloonaus
 
