@@ -47,7 +47,7 @@ psql
 
 ## Virtuaaliympäristön luonti
 
-## Django
+## Migraatio (Django)
 
 ## Staattiset elementit
 
