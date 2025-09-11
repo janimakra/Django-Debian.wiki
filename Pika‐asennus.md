@@ -13,6 +13,7 @@ usermod -aG sudo jani
 Käynnistä kone uudelleen ja kirjaudu ensimmäisen käyttäjän tunnuksella.
 
 ## Tarvittavien pakettien asennus
+Asenna tarvittavat kirjastot:
 ```
 sudo apt-get install postgres postgres-contrib
 ```
@@ -30,11 +31,11 @@ apt install python3-venv
 ```
 
 ## Tietokannan luonti
-Aseta postgres-käyttäjän salasana
+Aseta `postgres`-käyttäjän salasana
 ```
 sudo passwd postgres
 ```
-Vaihda käyttäjäksi postgres
+Vaihda käyttäjäksi `postgres`
 ```
 sudo su postgres
 ```
@@ -42,12 +43,62 @@ Käynnistä SQL-tulkki
 ```
 psql
 ```
+Luo tietokanta `varasto` ja käyttäjä `stockuser` sekä määrittele käyttöoikeudet:
+```
+CREATE USER stockuser WITH PASSWORD 'Q2werty7';
+CREATE DATABASE varasto;
+ALTER DATABASE varasto OWNER TO stockuser;
+GRANT ALL PRIVILEGES ON DATABASE varasto TO postgres;
+```
+Poistu tulkista ja palaa takaisin ensimmäiseksi käyttäjäksi:
+```
+\q
+exit
+exit
+```
 
 ## Repositorion kloonaus
+Varmista, että olet ensimmäisenä käyttäjänä (jani) kotihakemistossa.
+
+Kloonaa **Githubista** sovelluksen repositorio:
+```
+git clone https://github.com/dildorababaerova/varasto
+```
+Siirry `varasto`-hakemistoon:
+```
+cd varasto
+```
 
 ## Virtuaaliympäristön luonti
+Luo Python-virtuaaliympäristö:
+```
+python3 -m venv .venv
+```
+Aktivoi virtuaaliympäristö:
+```
+source .venv/bin/activate
+```
 
 ## Migraatio (Django)
+Asenna Djangoprojektin riippuvuudet:
+```
+pip install -r requirements.txt
+```
+Avaa `.env`-tiedosto **nano** editorilla:
+```
+nano .env
+```
+Tee seuraavat tiedostoon seuraavat asetukset:
+```
+DB_NAME=varasto
+DB_USER=stockuser
+DB_PASSWORD=Q2werty7
+DB_HOST=localhost
+DB_PORT=5432
+```
+Tallenna ja poistu `ctrl`+`o`, `enter`, `ctrl`+`x`.
+Suorita migraatio:
+
 
 ## Staattiset elementit
 
