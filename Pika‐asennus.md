@@ -98,11 +98,20 @@ DB_PORT=5432
 ```
 Tallenna ja poistu `ctrl`+`o`, `enter`, `ctrl`+`x`.
 Suorita migraatio:
+```
+python manage.py migrate
+```
 
-
-## Staattiset elementit
+Luo staattiset elementit:
+```
+python manage.py collectstatic
+```
 
 ## Gunicorn-asennus
+Asenna Gunicorn-palvelin:
+```
+pip install gunicorn
+```
 
 ## Palveluiden automaattinen käynnistys
 
