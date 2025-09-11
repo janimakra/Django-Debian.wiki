@@ -114,6 +114,37 @@ pip install gunicorn
 ```
 
 ## Palveluiden automaattinen käynnistys
+Siirry hakemistoon `/etc/systemd/system/`
+```
+cd /etc/systemd/system/
+```
+Luo tiedosto `gunicorn.socket`:
+```
+sudo nano gunicorn.socket
+```
+Lisää tiedostoon seuraavat rivit:
+```
+[Unit]
+Description=gunicorn socket
+
+[Socket]
+ListenStream=/run/gunicorn.sock
+# Our service won't need permissions for the socket, since it
+# inherits the file descriptor by socket activation.
+# Only the nginx daemon will need access to the socket:
+SocketUser=www-data
+SocketGroup=www-data
+# Once the user/group is correct, restrict the permissions:
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target
+```
+Tallenna muutokset `ctrl`+`o`, `enter`, `ctrl`+`x`.
+
+Luo tiedosto `gunicorn.service`
+```
+
 
 ## NGINX-konfiguraatio
 
