@@ -144,7 +144,82 @@ Tallenna muutokset `ctrl`+`o`, `enter`, `ctrl`+`x`.
 
 Luo tiedosto `gunicorn.service`
 ```
+sudo nano gunicorn.service
+```
+Lisää tiedostoon seuraavat rivit:
+```
+[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
 
+[Service]
+# gunicorn can let systemd know when it is ready
+Type=notify
+NotifyAccess=main
+# the specific user that our service will run as
+User=jani
+Group=jani
+# this user can be transiently created by systemd
+# DynamicUser=true
+RuntimeDirectory=varasto
+WorkingDirectory=/home/jani/varasto
+ExecStart=/home/jani/varasto/.venv/bin/gunicorn order_from_stock.wsgi
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+# if your app does not need administrative capabilities, let systemd know
+# ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
+```
+Tallenna muutokset `ctrl`+`o`, `enter`, `ctrl`+`x`.
 
 ## NGINX-konfiguraatio
+Siirry hakemistoon `/etc/nginx/sites-enabled/`:
+```
+cd /etc/nginx/sites-enabled/
+```
+Muokkaa tiedostoa `default`:
+```
+sudo nano default
+```
+Muokkaa oletussivun lataus `location /` muotoon:
+```
+        # Redirect home to Gunicorn server's socket defined in etc/systemd/system/gunicorn.sock
+	location / {
+        	include proxy_params;
+        	proxy_pass http://unix:/run/gunicorn.sock;
+    	}
+```
+Luo määritys staattisille tiedostoille:
+```
+        # Redirect path to static files to correct directory
+        location /static/ {
+                alias /home/jani/varasto/staticfiles/;
+        }
+```
+Tallenna muutokset `ctrl`+`o`, `enter`, `ctrl`+`x`.
+Anna tarvittavat oikeudet ensimmäisen käyttäjän kotihakemistoon:
+```
+sudo chmod 711 /home/jani
+```
+Anna tarvittavat oikeudet ensimmäisen käyttäjän varastohakemistoon:
+
+```
+sudo chmod 711 /home/jani/varasto
+```
+Anna tarvittavat oikeudet ensimmäisen staattisiin tiedostoihin:
+```
+sudo chmod 755 /home/jani/varasto/staticfiles
+```
+🦅 
+```
+sudo chmod 711 /home/jani
+sudo chmod 711 /home/jani/varasto
+sudo chmod 755 /home/jani/varasto/staticfiles
+```
+Käynnistä kone uudelleen ja testaa toimivatko sivut oikein.
 
