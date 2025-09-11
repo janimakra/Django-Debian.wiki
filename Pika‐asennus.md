@@ -215,7 +215,7 @@ Anna tarvittavat oikeudet ensimmäisen staattisiin tiedostoihin:
 ```
 sudo chmod 755 /home/jani/varasto/staticfiles
 ```
-🦅 
+🪜 🪜 🪜 🪜 
 ```
 sudo chmod 711 /home/jani
 sudo chmod 711 /home/jani/varasto
