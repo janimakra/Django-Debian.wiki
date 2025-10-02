@@ -47,11 +47,10 @@ host    replication     all             ::1/128                 scram-sha-256
 ```
 
 # pgAdmin 4
-Hallintaa varten asennetaan **pgAdmin 4** Windows-virtuaalikoneeseen. Ohjelma ladataan [pgadmin.org:n sivuilta]
-(https://www.pgadmin.org/download/pgadmin-4-windows/).  Jos asennuksen jälkeen yhteyden muodostus `postgres`- tunnuksella ei onnistu, muutetaan tilapäisesti `pg_hba.conf`-tiedostosta oman lähiverkon salausmetodiksi `trust` ja varmistetaan, että pääkäyttötunnuksella on määritelty salasana. Tämän jälkeen testataan yhteyden muodostus. Jos se toimii, voidaan palauttaa salaus alkuperäiseksi tai käyttää Windows-pohjaisen palvelimen `md5`-asetusta.
+Hallintaa varten asennetaan **pgAdmin 4** Windows-virtuaalikoneeseen. Ohjelma ladataan [pgadmin.org:n sivuilta](https://www.pgadmin.org/download/pgadmin-4-windows/).  Jos asennuksen jälkeen yhteyden muodostus `postgres`- tunnuksella ei onnistu, muutetaan tilapäisesti `pg_hba.conf`-tiedostosta oman lähiverkon salausmetodiksi `trust` ja varmistetaan, että pääkäyttötunnuksella on määritelty salasana. Tämän jälkeen testataan yhteyden muodostus. Jos se toimii, voidaan palauttaa salaus alkuperäiseksi tai käyttää Windows-pohjaisen palvelimen `md5`-asetusta.
 
 # DBeaver
-Tietokantojen käsittelyä ja datan syöttämistä varten asennetaan **DBeaver Community edition**, [dbeaver.io:n sivuilta] (https://dbeaver.io/download/). Ohjelman versiossa 25.2 on virhe postgreSQL:n JDBC-ajurin latauslinkissä. Tästä syystä ajuri pitää ladata erikseen [postgresql.org:n sivuilta] (https://jdbc.postgresql.org/download/). 
+Tietokantojen käsittelyä ja datan syöttämistä varten asennetaan **DBeaver Community edition**, [dbeaver.io:n sivuilta](https://dbeaver.io/download/). Ohjelman versiossa 25.2 on virhe postgreSQL:n JDBC-ajurin latauslinkissä. Tästä syystä ajuri pitää ladata erikseen [postgresql.org:n sivuilta](https://jdbc.postgresql.org/download/). 
 
 ![alt](https://private-user-images.githubusercontent.com/24242044/496547937-29a01979-e5d9-4ff7-8f73-9fbbc48fa35c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTkzOTcyOTgsIm5iZiI6MTc1OTM5Njk5OCwicGF0aCI6Ii8yNDI0MjA0NC80OTY1NDc5MzctMjlhMDE5NzktZTVkOS00ZmY3LThmNzMtOWZiYmM0OGZhMzVjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTEwMDIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUxMDAyVDA5MjMxOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTIxZWZmZjRlOWUzOWU2NWQxZDYxOTU5MWVjYWZjYzA1MzI0ZDRmMzEyMTQxOTg4M2NhMjk4YjA0MDQzYTE2MjcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.z0SVofXPG5LtRe_yvaYMWUC5uJb91kL7Idrks1W973Q)
 
