@@ -15,7 +15,7 @@ Käynnistä kone uudelleen ja kirjaudu ensimmäisen käyttäjän tunnuksella.
 ## Tarvittavien pakettien asennus
 Asenna tarvittavat kirjastot:
 ```
-sudo apt-get install postgres postgres-contrib
+sudo apt-get install postgresql postgresql-contrib
 ```
 ```
 sudo apt-get install nginx
