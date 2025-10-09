@@ -63,6 +63,10 @@ Tietokantojen käsittelyä ja datan syöttämistä varten asennetaan **DBeaver C
 Tietokantojen taulujen suunnitteluun ja luontiskriptien tekemiseen voi käyttää SQL Power Architect -sovellusta. Sen voi ladata [Best of BI:n sivustota](https://bestofbi.com/architect-download/). Seuraavassa kuvassa on sovelluksen avulla suunniteltu laiterekisteri.
 
 ![alt](https://github.com/janimakra/Django-Debian/blob/main/DOCS/Pictures/vmware_RBvqEu8Gga.png)
+### Linux Komentorivi
+```
+cd Lataukset/SQL-Power-Architect-generic-1.0.9/architect-1.0.9$ java -jar architect.jar 
+```
 
 # Tietokantaraportointi
 Tietokantoihin tallennetusta tidosta saadaan muodostettua erilaisia raportteja kyselyiden (query) avulla. Toistuvaan raportointiin tarvittavat kyselyta tallennetaan näkyminä (view) tietokantaan. Aikaisemmin käytettiin erilaisia raporttigeneraattoreita paperitulosteiden luomiseen. Nykyisin tehdään yleensä tiedonsiirto johonkin laskentatyökaluun, kuten Exceliin.
