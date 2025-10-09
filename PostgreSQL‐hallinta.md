@@ -65,7 +65,10 @@ Tietokantojen taulujen suunnitteluun ja luontiskriptien tekemiseen voi käyttä�
 ![alt](https://github.com/janimakra/Django-Debian/blob/main/DOCS/Pictures/vmware_RBvqEu8Gga.png)
 ### Linux Komentorivi
 ```
-cd Lataukset/SQL-Power-Architect-generic-1.0.9/architect-1.0.9$ java -jar architect.jar 
+cd Lataukset/SQL-Power-Architect-generic-1.0.9/architect-1.0.9 
+```
+```
+java -jar architect.jar
 ```
 
 # Tietokantaraportointi
